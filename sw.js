@@ -2,7 +2,7 @@
    The site is a single page: once this worker has cached the shell, an installed
    app or a phone with no connection still opens the interface instead of the
    browser's own error page. Bump VERSION when the shell changes. */
-const VERSION = "2026-12-31c";
+const VERSION = "2026-12-31d";
 const CACHE = "fcu-shell-" + VERSION;
 const SCOPE = new URL("./", self.location.href).href;
 const SHELL = new URL("index.html", SCOPE).href;
@@ -46,7 +46,7 @@ const CORE = [
   "js/code-box.js",
   "js/offline.js",
   "assets/images/default-avatar.svg",
-  "assets/images/ahmed-gamal-portrait.jpg",
+  "assets/images/ahmed-gamal.jpg",
   "assets/fonts/dm-sans-latin.woff2",
   "assets/fonts/fc-display.woff2",
   "assets/fonts/cairo-latin.woff2",
@@ -57,8 +57,8 @@ const CORE = [
   "assets/images/ardisce-icon-512.png",
   "assets/images/ardisce-icon-maskable-512.png",
   "assets/images/ardisce-icon-180.png",
-  /* The ardisce-splash-*.png files stay out of the shell on purpose: they
-     are iOS startup images (about 2.3 MB together) that nothing on Android ever
+  /* The four ardisce-splash-*.png files stay out of the shell on purpose: they
+     are iOS startup images (914 KB together) that nothing on Android ever
      draws, and they used to be downloaded again on every deploy. */
   "assets/images/monogram/monogram.svg",
   "assets/images/monogram/monogram-ink.svg"
