@@ -1,0 +1,24 @@
+/* The phone's top bar stays with the reader.
+   The bar used to scroll away with the page, so the menu was only reachable by
+   going all the way back to the top. It is pinned now: it slides away while the
+   page moves down, comes straight back on the first upward scroll, and never
+   hides near the top of the page. The desktop is untouched: there the
+   navigation is the sticky strip across the top, which never leaves. */
+@media (max-width: 900px) {
+  body.phone-home .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 15;
+    transition: transform .26s cubic-bezier(.22, 1, .36, 1);
+  }
+  body.phone-home .topbar.bar-hidden {
+    transform: translateY(-110%);
+  }
+}
+
+/* anyone who asked their device for less motion gets the bar without the slide */
+@media (prefers-reduced-motion: reduce) {
+  body.phone-home .topbar {
+    transition: none;
+  }
+}
